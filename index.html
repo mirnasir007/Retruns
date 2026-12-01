@@ -2382,6 +2382,10 @@
     }
 
     function getSuggestedInvoiceStatus(match) {
+      // Already Return Received in All Invoice: keep it, never fall back to Returned.
+      if (/^(#\s*)?return rece[iv]?ved$/i.test(String(match.deliveryStatus || '').trim().replace(/\s+/g, ' '))) {
+        return 'Return Received';
+      }
       if (match.status === 'Delivered') return 'Paid';
       if (match.status === 'Cancel') return 'Returned';
       if (match.status === 'Partial Delivered') {
